@@ -1,0 +1,14 @@
+/* Estilos personalizados complementarios a Tailwind */
+html {
+  scroll-behavior: smooth;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-btn.active {
+  background-color: #00B4E6;
+  color: #0A1628;
+  box-shadow: 0 4px 14px rgba(0, 180, 230, 0.35);
+}
