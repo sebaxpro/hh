@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Simulador de ablación láser (Before/After slider)
+  // 1. Simulador visual de limpieza (Before/After slider)
   const slider = document.getElementById('laserSlider');
   const rustOverlay = document.getElementById('rustOverlay');
   const laserBeam = document.getElementById('laserBeam');
@@ -14,37 +14,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Selector interactivo de potencia y aplicación
+  // 2. Selector interactivo orientado al servicio según el caso
   const recommendations = {
     oxido: {
-      badge: 'RECOMENDACIÓN: 2000W – 3000W CONTINUO',
-      title: 'Alta velocidad de barrido en estructuras metálicas y corrosión gruesa',
-      desc: 'Para vigas, estanques, maestranza y superficies extensas donde prima el rendimiento por m²/hora, los sistemas continuos de 2000W y 3000W ofrecen máxima productividad.',
-      preset: 'Compra de equipo 2000W Continuo'
+      badge: 'SERVICIO EN FAENA O TALLER',
+      title: 'Recuperación de superficies metálicas afectadas por corrosión y óxido',
+      desc: 'Removemos óxido superficial y adherido en estructuras, piezas mecánicas y soportes metálicos sin rebajar el espesor del material base ni dejar residuos de arena.',
+      preset: 'Servicio de limpieza láser en faena / planta'
     },
     pintura: {
-      badge: 'RECOMENDACIÓN: 300W PULSADO O 2000W CONTINUO',
-      title: 'Decapado selectivo sin dañar el metal base ni generar residuos abrasivos',
-      desc: 'Para espesores industriales gruesos se recomienda 2000W continuo; para capas finas sobre aluminio o piezas de precisión se recomienda 300W pulsado.',
-      preset: 'Servicio de limpieza en faena / taller'
+      badge: 'DECAPADO CONTROLADO',
+      title: 'Retiro selectivo de pinturas y recubrimientos sin dañar la base',
+      desc: 'Ideal para preparar superficies antes de repintar, reparar o realizar inspecciones sin el desgaste mecánico ni el desorden de otros métodos.',
+      preset: 'Servicio de limpieza láser en faena / planta'
     },
     moldes: {
-      badge: 'RECOMENDACIÓN: 300W PULSADO (AIRE)',
-      title: 'Limpieza de alta precisión con cero aporte térmico ni desgaste dimensional',
-      desc: 'El láser pulsado de 300W limpia moldes de inyección, caucho y matricería sin erosionar aristas ni texturas críticas.',
-      preset: 'Compra de equipo 300W Pulsado'
+      badge: 'SERVICIO EN TALLER O EVALUACIÓN',
+      title: 'Limpieza de moldes y matrices cuidando geometría y detalles',
+      desc: 'Abordamos moldes y componentes donde la precisión dimensional y el cuidado de bordes son clave, evitando abrasivos que desgasten la pieza.',
+      preset: 'Servicio en taller para piezas, moldes o matrices'
     },
     soldadura: {
-      badge: 'RECOMENDACIÓN: 300W PULSADO',
-      title: 'Preparación previa y limpieza de cordones en inoxidable y aluminio',
-      desc: 'Elimina óxidos previos a la soldadura para evitar porosidad y remueve el tinte térmico posterior sin necesidad de pastas decapantes.',
-      preset: 'Compra de equipo 300W Pulsado'
+      badge: 'APOYO A SOLDADURA Y MAESTRANZA',
+      title: 'Preparación de zonas de unión y limpieza posterior de cordones',
+      desc: 'Ayudamos a acondicionar áreas antes de soldar y a limpiar residuos o marcas posteriores en cordones de manera limpia y focalizada.',
+      preset: 'Servicio en taller para piezas, moldes o matrices'
     },
     grasa: {
-      badge: 'RECOMENDACIÓN: 300W PULSADO / SERVICIO EN PLANTA',
-      title: 'Desengrase seco sin solventes químicos ni generación de riles',
-      desc: 'Vaporiza aceites, grasas adheridas y residuos carbonosos en engranajes y componentes mecánicos montados en línea.',
-      preset: 'Servicio de limpieza en faena / taller'
+      badge: 'LIMPIEZA SECA EN OPERACIÓN',
+      title: 'Remoción de grasa, aceite y contaminantes adheridos sin solventes',
+      desc: 'Ejecutamos limpieza seca de contaminantes industriales en piezas y equipos sin generar riles líquidos ni depender de químicos agresivos.',
+      preset: 'Visita técnica y levantamiento en terreno'
     }
   };
 
@@ -83,7 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Botones directos de tarjetas de equipos
   document.querySelectorAll('.preset-link').forEach((link) => {
     link.addEventListener('click', () => {
       if (modalidadSelect && link.dataset.preset) {
@@ -92,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Envío de formulario directo a WhatsApp + confirmación visual
+  // 3. Envío de solicitud de servicio a WhatsApp
   const quoteForm = document.getElementById('quoteForm');
   const formFeedback = document.getElementById('formFeedback');
 
@@ -106,14 +105,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const modalidad = formData.get('modalidad');
       const mensaje = formData.get('mensaje');
 
-      const textoWhatsApp = `Hola Sebastián, te contacto desde la web de *Láser Cleaning Chile*:%0A` +
+      const textoWhatsApp = `Hola Sebastián, te contacto desde la web de *Láser Cleaning Chile* por un servicio:%0A` +
         `• *Nombre:* ${encodeURIComponent(nombre)}%0A` +
         `• *Correo:* ${encodeURIComponent(email)}%0A` +
         `• *Teléfono:* ${encodeURIComponent(telefono)}%0A` +
-        `• *Interés:* ${encodeURIComponent(modalidad)}%0A` +
+        `• *Servicio:* ${encodeURIComponent(modalidad)}%0A` +
         `• *Detalle:* ${encodeURIComponent(mensaje)}`;
 
-      formFeedback.textContent = 'Solicitud preparada. Abriendo WhatsApp directo con Sebastián Lara...';
+      formFeedback.textContent = 'Solicitud lista. Abriendo WhatsApp directo con Sebastián Lara...';
       formFeedback.classList.remove('hidden');
 
       window.open(`https://wa.me/56990863283?text=${textoWhatsApp}`, '_blank', 'noopener');
