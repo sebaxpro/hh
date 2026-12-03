@@ -64,8 +64,8 @@
       <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
         <a href="#como-trabajamos" class="hover:text-brand-cyan transition">Cómo Trabajamos</a>
         <a href="#aplicaciones" class="hover:text-brand-cyan transition">Qué Limpiamos</a>
-        <a href="#servicios" class="hover:text-brand-cyan transition">Modalidades de Servicio</a>
-        <a href="#ventajas" class="hover:text-brand-cyan transition">Láser vs Arenado</a>
+        <a href="#servicios" class="hover:text-brand-cyan transition">Modalidades</a>
+        <a href="#ventajas" class="hover:text-brand-cyan transition">Láser vs. Otros</a>
         <a href="#faq" class="hover:text-brand-cyan transition">Preguntas Frecuentes</a>
       </nav>
 
@@ -149,9 +149,9 @@
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tipo de servicio requerido</label>
               <select id="modalidadSelect" name="modalidad" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm bg-white">
-                <option value="Servicio de limpieza en faena / planta">Servicio de limpieza láser en faena / planta</option>
-                <option value="Servicio en taller / piezas y moldes">Servicio en taller para piezas, moldes o matrices</option>
-                <option value="Visita técnica y levantamiento">Visita técnica y levantamiento en terreno</option>
+                <option value="Servicio de limpieza láser en faena / planta">Servicio de limpieza láser en faena / planta</option>
+                <option value="Servicio en taller para piezas, moldes o matrices">Servicio en taller para piezas, moldes o matrices</option>
+                <option value="Visita técnica y levantamiento en terreno">Visita técnica y levantamiento en terreno</option>
                 <option value="Prueba con pieza de muestra">Prueba de limpieza con pieza de muestra</option>
               </select>
             </div>
@@ -280,7 +280,7 @@
           <div class="md:col-span-8 space-y-2">
             <span id="recBadge" class="inline-block px-2.5 py-0.5 rounded bg-brand-cyan/20 text-brand-cyan font-mono text-xs font-bold">SERVICIO EN FAENA O TALLER</span>
             <h3 id="recTitle" class="text-xl font-bold text-white">Recuperación de superficies metálicas afectadas por corrosión y óxido</h3>
-            <p id="recDesc" class="text-sm text-slate-300 leading-relaxed">Retiramos capas de óxido superficial y adherido en estructuras, piezas mecánicas y soportes metálicos sin rebajar el espesor del material ni dejar arena acumulada.</p>
+            <p id="recDesc" class="text-sm text-slate-300 leading-relaxed">Removemos óxido superficial y adherido en estructuras, piezas mecánicas y soportes metálicos sin rebajar el espesor del material base ni dejar residuos de arena.</p>
           </div>
           <div class="md:col-span-4 flex md:justify-end">
             <button id="applyToQuoteBtn" class="bg-brand-cyan hover:bg-sky-400 text-brand-navy font-bold px-5 py-3 rounded-lg text-sm transition">
@@ -316,10 +316,10 @@
             <ul class="mt-5 space-y-2 text-xs text-slate-300">
               <li>• Revisión real sobre tu pieza o caso de uso</li>
               <li>• Estimación clara de alcance y tiempos</li>
-              <li>• Recomendación del enfoque más seguro</li>
+              <li>• Enfoque limpio y controlado</li>
             </ul>
           </div>
-          <a href="#cotizar" data-preset="Prueba con pieza de muestra" class="preset-link mt-6 block text-center bg-brand-cyan text-brand-navy hover:bg-sky-400 font-bold py-2.5 rounded-lg text-sm transition">
+          <a href="#cotizar" data-preset="Prueba de limpieza con pieza de muestra" class="preset-link mt-6 block text-center bg-brand-cyan text-brand-navy hover:bg-sky-400 font-bold py-2.5 rounded-lg text-sm transition">
             Solicitar evaluación
           </a>
         </div>
@@ -343,48 +343,81 @@
     </div>
   </section>
 
-  <!-- Comparison Table: Laser vs Arenado -->
+  <!-- Visual Comparison: Servicio Láser vs. Otros Métodos -->
   <section id="ventajas" class="py-20 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-cyan">Ventajas del Servicio</span>
-        <h2 class="text-3xl font-extrabold text-brand-deep mt-2">Servicio láser frente a arenado o químicos</h2>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-cyan">Comparativa Rápida</span>
+        <h2 class="text-3xl font-extrabold text-brand-deep mt-2">Servicio Láser vs. Otros Métodos</h2>
       </div>
 
+      <!-- Tarjetas visuales de impacto -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div class="rounded-2xl bg-brand-navy text-white p-6 border border-brand-cyan/30">
+          <span class="text-xs font-mono text-brand-cyan font-bold">01 • SIN ABRASIVOS</span>
+          <h3 class="text-lg font-extrabold mt-2">Cero Arena ni Granalla</h3>
+          <p class="text-xs text-slate-300 mt-2">Sin polvo abrasivo ni desgaste mecánico en la pieza.</p>
+        </div>
+
+        <div class="rounded-2xl bg-brand-navy text-white p-6 border border-brand-cyan/30">
+          <span class="text-xs font-mono text-brand-cyan font-bold">02 • SIN QUÍMICOS</span>
+          <h3 class="text-lg font-extrabold mt-2">Sin Solventes ni Riles</h3>
+          <p class="text-xs text-slate-300 mt-2">Limpieza limpia sin líquidos peligrosos ni humedad.</p>
+        </div>
+
+        <div class="rounded-2xl bg-brand-navy text-white p-6 border border-brand-cyan/30">
+          <span class="text-xs font-mono text-brand-cyan font-bold">03 • ALTA PRECISIÓN</span>
+          <h3 class="text-lg font-extrabold mt-2">Superficie Intacta</h3>
+          <p class="text-xs text-slate-300 mt-2">Actúa sobre el contaminante sin alterar el metal base.</p>
+        </div>
+
+        <div class="rounded-2xl bg-brand-navy text-white p-6 border border-brand-cyan/30">
+          <span class="text-xs font-mono text-brand-cyan font-bold">04 • LISTO PARA USAR</span>
+          <h3 class="text-lg font-extrabold mt-2">Menos Preparación</h3>
+          <p class="text-xs text-slate-300 mt-2">Sin secado largo ni grandes acopios de insumos.</p>
+        </div>
+      </div>
+
+      <!-- Tabla visual compacta -->
       <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
         <table class="w-full text-left border-collapse text-sm">
           <thead>
             <tr class="bg-brand-deep text-white">
-              <th class="p-4 font-bold">Aspecto</th>
-              <th class="p-4 font-bold text-brand-cyan">Servicio Láser Cleaning Chile</th>
-              <th class="p-4 font-bold text-slate-300">Arenado / Granallado</th>
-              <th class="p-4 font-bold text-slate-300">Limpieza Química</th>
+              <th class="p-4 font-bold">Criterio</th>
+              <th class="p-4 font-bold text-brand-cyan">Servicio Láser</th>
+              <th class="p-4 font-bold text-slate-300">Arenado</th>
+              <th class="p-4 font-bold text-slate-300">Químicos</th>
+              <th class="p-4 font-bold text-slate-300">Hidrolavado</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200">
             <tr>
-              <td class="p-4 font-semibold text-brand-deep">Uso de abrasivos</td>
-              <td class="p-4 text-emerald-700 font-semibold">No requiere arena ni granalla</td>
-              <td class="p-4 text-slate-600">Requiere grandes cantidades de abrasivo</td>
-              <td class="p-4 text-slate-600">Usa solventes o soluciones químicas</td>
+              <td class="p-4 font-bold text-brand-deep">Insumos</td>
+              <td class="p-4 font-bold text-emerald-700">✓ Sin abrasivos</td>
+              <td class="p-4 text-slate-600">Arena / granalla</td>
+              <td class="p-4 text-slate-600">Solventes / ácidos</td>
+              <td class="p-4 text-slate-600">Gran volumen de agua</td>
             </tr>
             <tr class="bg-slate-50">
-              <td class="p-4 font-semibold text-brand-deep">Cuidado de la pieza</td>
-              <td class="p-4 text-emerald-700 font-semibold">Limpieza selectiva sin desgaste abrasivo</td>
-              <td class="p-4 text-slate-600">Puede erosionar o alterar superficies</td>
-              <td class="p-4 text-slate-600">Riesgo de reacción o residuos</td>
+              <td class="p-4 font-bold text-brand-deep">Sustrato</td>
+              <td class="p-4 font-bold text-emerald-700">✓ Cuidado selectivo</td>
+              <td class="p-4 text-slate-600">Erosión / desgaste</td>
+              <td class="p-4 text-slate-600">Riesgo de residuo</td>
+              <td class="p-4 text-slate-600">Humedad / oxidación</td>
             </tr>
             <tr>
-              <td class="p-4 font-semibold text-brand-deep">Limpieza del entorno</td>
-              <td class="p-4 text-emerald-700 font-semibold">Proceso limpio y focalizado</td>
-              <td class="p-4 text-slate-600">Genera polvo y residuos dispersos</td>
-              <td class="p-4 text-slate-600">Genera desechos líquidos a manejar</td>
+              <td class="p-4 font-bold text-brand-deep">Residuos</td>
+              <td class="p-4 font-bold text-emerald-700">✓ Mínimos y focalizados</td>
+              <td class="p-4 text-slate-600">Árido contaminado</td>
+              <td class="p-4 text-slate-600">Desechos líquidos</td>
+              <td class="p-4 text-slate-600">Agua residual</td>
             </tr>
             <tr class="bg-slate-50">
-              <td class="p-4 font-semibold text-brand-deep">Intervención en sitio</td>
-              <td class="p-4 text-emerald-700 font-semibold">Adaptable a faena, planta o pieza</td>
-              <td class="p-4 text-slate-600">Exige mayores aislaciones o traslados</td>
-              <td class="p-4 text-slate-600">Depende de contención y ventilación</td>
+              <td class="p-4 font-bold text-brand-deep">Post-limpieza</td>
+              <td class="p-4 font-bold text-emerald-700">✓ Inmediata</td>
+              <td class="p-4 text-slate-600">Retiro de polvo/arena</td>
+              <td class="p-4 text-slate-600">Neutralizar / secar</td>
+              <td class="p-4 text-slate-600">Secado previo</td>
             </tr>
           </tbody>
         </table>
@@ -455,7 +488,7 @@
       <div>
         <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Contacto Directo</h4>
         <ul class="space-y-2 text-sm">
-          <li><strong>Sebastián Lara Correa</strong> — Founder & Operations</li>
+          <li><strong>Sebastián Lara</strong> — Fundador y Operaciones</li>
           <li>Ubicación: Concepción, Región del Biobío, Chile</li>
           <li>Teléfono / WhatsApp: <a href="https://wa.me/56990863283" class="text-brand-cyan hover:underline">+56 9 9086 3283</a></li>
           <li>Correo: <a href="mailto:contacto@lasercleaningchile.cl" class="hover:text-brand-cyan">contacto@lasercleaningchile.cl</a></li>
