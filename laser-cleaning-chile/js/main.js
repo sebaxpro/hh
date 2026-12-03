@@ -20,13 +20,13 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'SERVICIO EN FAENA O TALLER',
       title: 'Recuperación de superficies metálicas afectadas por corrosión y óxido',
       desc: 'Removemos óxido superficial y adherido en estructuras, piezas mecánicas y soportes metálicos sin rebajar el espesor del material base ni dejar residuos de arena.',
-      preset: 'Servicio de limpieza láser en faena / planta'
+      preset: 'Servicio de limpieza láser en faena'
     },
     pintura: {
       badge: 'DECAPADO CONTROLADO',
       title: 'Retiro selectivo de pinturas y recubrimientos sin dañar la base',
       desc: 'Ideal para preparar superficies antes de repintar, reparar o realizar inspecciones sin el desgaste mecánico ni el desorden de otros métodos.',
-      preset: 'Servicio de limpieza láser en faena / planta'
+      preset: 'Servicio de limpieza láser en faena'
     },
     moldes: {
       badge: 'SERVICIO EN TALLER O EVALUACIÓN',
@@ -37,14 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
     soldadura: {
       badge: 'APOYO A SOLDADURA Y MAESTRANZA',
       title: 'Preparación de zonas de unión y limpieza posterior de cordones',
-      desc: 'Ayudamos a acondicionar áreas antes de soldar y a limpiar residuos o marcas posteriores en cordones de manera limpia y focalizada.',
+      desc: 'Ayudamos a acondicionar áreas antes de soldar y a limpiar marcas posteriores en cordones de manera limpia y focalizada.',
       preset: 'Servicio en taller para piezas, moldes o matrices'
-    },
-    grasa: {
-      badge: 'LIMPIEZA SECA EN OPERACIÓN',
-      title: 'Remoción de grasa, aceite y contaminantes adheridos sin solventes',
-      desc: 'Ejecutamos limpieza seca de contaminantes industriales en piezas y equipos sin generar riles líquidos ni depender de químicos agresivos.',
-      preset: 'Visita técnica y levantamiento en terreno'
     }
   };
 
