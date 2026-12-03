@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     oxido: {
       badge: 'SERVICIO EN FAENA O TALLER',
       title: 'Recuperación de superficies metálicas afectadas por corrosión y óxido',
-      desc: 'Removemos óxido superficial y adherido en estructuras, piezas mecánicas y soportes metálicos sin rebajar el espesor del material base ni usar abrasivos.',
+      desc: 'Removemos óxido superficial y adherido en estructuras, piezas mecánicas y soportes metálicos sin rebajar el espesor del material base ni dejar residuos de arena.',
       preset: 'Servicio de limpieza láser en faena / planta'
     },
     pintura: {
@@ -36,14 +36,14 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     soldadura: {
       badge: 'APOYO A SOLDADURA Y MAESTRANZA',
-      title: 'Preparación de zonas de unión y acondicionamiento de cordones',
-      desc: 'Ayudamos a acondicionar áreas antes de soldar y a trabajar cordones de manera limpia y focalizada.',
+      title: 'Preparación de zonas de unión y limpieza posterior de cordones',
+      desc: 'Ayudamos a acondicionar áreas antes de soldar y a limpiar residuos o marcas posteriores en cordones de manera limpia y focalizada.',
       preset: 'Servicio en taller para piezas, moldes o matrices'
     },
-    precision: {
-      badge: 'LIMPIEZA FOCALIZADA',
-      title: 'Intervención controlada en piezas y zonas de difícil acceso',
-      desc: 'Ejecutamos limpieza focalizada en componentes sensibles donde el granallado o los solventes resultan invasivos.',
+    grasa: {
+      badge: 'LIMPIEZA SECA EN OPERACIÓN',
+      title: 'Remoción de grasa, aceite y contaminantes adheridos sin solventes',
+      desc: 'Ejecutamos limpieza seca de contaminantes industriales en piezas y equipos sin generar riles líquidos ni depender de químicos agresivos.',
       preset: 'Visita técnica y levantamiento en terreno'
     }
   };
