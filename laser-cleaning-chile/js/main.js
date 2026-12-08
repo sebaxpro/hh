@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
       headline: 'Limpieza y Restauración de Madera',
       detail: 'Elimina barnices viejos, hollín o capas superficiales respetando la veta y textura natural previa evaluación.',
       bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
-      videoSrc: null
+      videoSrc: './videos/madera.mp4'
     }
   ];
 
