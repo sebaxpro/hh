@@ -32,7 +32,7 @@
   </script>
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-cyan selection:text-brand-navy">
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden selection:bg-brand-cyan selection:text-brand-navy">
 
   <!-- Top Bar -->
   <div class="bg-brand-navy text-slate-300 text-xs border-b border-slate-800">
@@ -50,9 +50,7 @@
     </div>
   </div>
 
-<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden selection:bg-brand-cyan selection:text-brand-navy">
-
- <!-- Navbar -->
+  <!-- Navbar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
       <a href="#inicio" class="flex items-center gap-3.5 shrink-0 group">
@@ -86,23 +84,39 @@
       </div>
     </div>
   </header>
-  <!-- Hero Section -->
-  <section id="inicio" class="relative overflow-hidden bg-brand-navy text-white">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(0,180,230,0.18),_transparent_55%)]"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
-      
+
+  <!-- Hero Section with Looping Background Video & Interactive Video Material Switcher -->
+  <section id="inicio" class="relative overflow-hidden bg-brand-navy text-white min-h-[600px] flex items-center">
+    <!-- Looping Background Video -->
+    <video
+      id="heroBgVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      class="absolute inset-0 w-full h-full object-cover opacity-55 transition-opacity duration-300"
+    >
+      <source id="heroBgSource" src="./videos/oxido.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Dark Gradient Overlay for Readability -->
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/80 to-brand-navy/65"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(0,180,230,0.22),_transparent_55%)]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10 w-full grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Column: Main Value Proposition -->
       <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-mono uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cyan/15 border border-brand-cyan/40 text-brand-cyan text-xs font-mono uppercase tracking-wider">
           Servicio de Limpieza Láser • En Faena y Taller
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
           Limpieza láser de <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-sky-300">alta precisión</span> para tu operación
         </h1>
-        <p class="text-lg text-slate-300 max-w-2xl leading-relaxed">
+        <p class="text-lg text-slate-200 max-w-2xl leading-relaxed">
           Ejecutamos servicios de limpieza láser para remover óxido, pintura, grasa y residuos de soldadura en piezas, moldes, maquinaria y estructuras. Sin abrasivos, sin químicos y sin dañar el material base.
         </p>
 
-        <div class="grid sm:grid-cols-2 gap-3 pt-2 text-sm text-slate-200">
+        <div class="grid sm:grid-cols-2 gap-3 pt-2 text-sm text-slate-100">
           <div class="flex items-center gap-2.5">
             <span class="w-5 h-5 rounded-full bg-brand-cyan/20 text-brand-cyan flex items-center justify-center font-bold">✓</span>
             <span>Intervención directa en tu planta, faena o taller</span>
@@ -122,60 +136,85 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-4 pt-4">
-          <a href="#cotizar" class="bg-brand-cyan hover:bg-sky-400 text-brand-navy font-extrabold px-7 py-3.5 rounded-lg transition shadow-lg shadow-brand-cyan/20">
+          <a href="#cotizar" class="bg-brand-cyan hover:bg-sky-400 text-brand-navy font-extrabold px-7 py-3.5 rounded-lg transition shadow-lg shadow-brand-cyan/25">
             Solicitar Servicio →
           </a>
-          <a href="https://wa.me/56990863283?text=Hola%20Sebasti%C3%A1n,%20necesito%20cotizar%20un%20servicio%20de%20limpieza%20l%C3%A1ser." target="_blank" rel="noopener" class="border border-slate-600 hover:border-brand-cyan text-white font-semibold px-6 py-3.5 rounded-lg transition flex items-center gap-2">
+          <a href="https://wa.me/56990863283?text=Hola%20Sebasti%C3%A1n,%20necesito%20cotizar%20un%20servicio%20de%20limpieza%20l%C3%A1ser." target="_blank" rel="noopener" class="border border-slate-500/80 bg-brand-navy/60 hover:border-brand-cyan text-white font-semibold px-6 py-3.5 rounded-lg transition flex items-center gap-2">
             <span>WhatsApp Directo: +56 9 9086 3283</span>
           </a>
         </div>
       </div>
 
-      <!-- Hero Quote Card -->
-      <div id="cotizar" class="lg:col-span-5">
-        <div class="bg-white text-slate-800 rounded-2xl shadow-2xl p-7 sm:p-8 border border-slate-200">
-          <div class="border-b border-slate-100 pb-4 mb-6">
-            <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-cyan">Cotización de Servicio</span>
-            <h2 class="text-2xl font-extrabold text-brand-deep mt-1">Agenda tu Servicio o Evaluación</h2>
-            <p class="text-sm text-slate-500 mt-1">Cuéntanos qué superficie necesitas limpiar y dónde se encuentra.</p>
+      <!-- Right Column: Interactive Video Showcase (Óxido / Carrocería / Madera) -->
+      <div class="lg:col-span-5">
+        <div class="bg-brand-navy/85 backdrop-blur-md border border-slate-700/90 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-cyan">
+              Videos en Acción (Loop)
+            </span>
+            <span id="activeVideoBadge" class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30">
+              ÓXIDO • ≤ 10s
+            </span>
           </div>
 
-          <form id="quoteForm" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre completo *</label>
-              <input type="text" name="nombre" required placeholder="Ej: Carlos Méndez" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm" />
+          <!-- Active Clip Preview Box -->
+          <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-brand-deep aspect-video">
+            <video
+              id="showcaseVideo"
+              autoplay
+              muted
+              loop
+              playsinline
+              class="w-full h-full object-cover"
+            >
+              <source id="showcaseSource" src="./videos/oxido.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/60 to-transparent p-3.5">
+              <p id="showcaseTitle" class="text-sm font-bold text-white">Remoción de Óxido en Acero y Piezas</p>
+              <p id="showcaseDesc" class="text-xs text-slate-300 mt-0.5">Elimina corrosión superficial sin desgastar el metal base.</p>
             </div>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Correo electrónico *</label>
-                <input type="email" name="email" required placeholder="correo@empresa.cl" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Teléfono / WhatsApp *</label>
-                <input type="tel" name="telefono" required placeholder="+56 9 1234 5678" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tipo de servicio requerido</label>
-              <select id="modalidadSelect" name="modalidad" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm bg-white">
-                <option value="Servicio de limpieza láser en faena / planta">Servicio de limpieza láser en faena / planta</option>
-                <option value="Servicio en taller para piezas, moldes o matrices">Servicio en taller para piezas, moldes o matrices</option>
-                <option value="Visita técnica y levantamiento en terreno">Visita técnica y levantamiento en terreno</option>
-                <option value="Prueba con pieza de muestra">Prueba de limpieza con pieza de muestra</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Detalle del trabajo *</label>
-              <textarea id="mensajeInput" name="mensaje" rows="3" required placeholder="Indícanos qué material o pieza necesitas limpiar (óxido, pintura, molde, soldadura, estructura) y comuna/región..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm"></textarea>
-            </div>
-            <button type="submit" class="w-full bg-brand-deep hover:bg-brand-cyan hover:text-brand-navy text-white font-bold py-3.5 rounded-lg transition shadow-md">
-              Enviar Solicitud por WhatsApp
+          </div>
+
+          <!-- 3 Material Video Switchers -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button
+              type="button"
+              data-video="./videos/oxido.mp4"
+              data-badge="ÓXIDO • ≤ 10s"
+              data-title="Remoción de Óxido en Acero y Piezas"
+              data-desc="Elimina corrosión superficial sin desgastar el metal base."
+              class="hero-video-btn active text-left p-3 rounded-xl border border-brand-cyan bg-brand-cyan/20 text-white transition"
+            >
+              <span class="block text-xs font-extrabold">Óxido</span>
+              <span class="block text-[11px] text-slate-300 mt-0.5">Metales y piezas</span>
             </button>
-            <p id="formFeedback" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-center font-medium"></p>
-          </form>
+
+            <button
+              type="button"
+              data-video="./videos/carroceria.mp4"
+              data-badge="CARROCERÍA • ≤ 10s"
+              data-title="Decapado de Pintura en Carrocería"
+              data-desc="Retira pintura y recubrimientos cuidando la chapa y aristas."
+              class="hero-video-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-brand-cyan/60 text-slate-200 transition"
+            >
+              <span class="block text-xs font-extrabold">Carrocería</span>
+              <span class="block text-[11px] text-slate-400 mt-0.5">Chapa y pintura</span>
+            </button>
+
+            <button
+              type="button"
+              data-video="./videos/madera.mp4"
+              data-badge="MADERA • ≤ 10s"
+              data-title="Restauración de Madera"
+              data-desc="Limpia barniz, hollín o capas viejas respetando la veta."
+              class="hero-video-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-brand-cyan/60 text-slate-200 transition"
+            >
+              <span class="block text-xs font-extrabold">Madera</span>
+              <span class="block text-[11px] text-slate-400 mt-0.5">Vetas y superficies</span>
+            </button>
+          </div>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -278,11 +317,11 @@
 
       <div class="bg-brand-deep/80 border border-slate-700 rounded-2xl p-6 sm:p-8 mb-12">
         <div id="selectorButtons" class="flex flex-wrap gap-3 mb-6">
-          <button data-app="oxido" class="app-btn active px-4 py-2 rounded-lg text-sm font-bold bg-brand-cyan text-brand-navy transition">Óxido en Estructuras y Piezas</button>
-          <button data-app="pintura" class="app-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Decapado de Pintura</button>
-          <button data-app="moldes" class="app-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Moldes y Matricería</button>
-          <button data-app="soldadura" class="app-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Cordones de Soldadura</button>
-          <button data-app="grasa" class="app-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Grasa y Residuos en Planta</button>
+          <button type="button" data-app="oxido" class="app-btn active px-4 py-2 rounded-lg text-sm font-bold bg-brand-cyan text-brand-navy transition">Óxido en Estructuras y Piezas</button>
+          <button type="button" data-app="pintura" class="app-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Decapado de Pintura</button>
+          <button type="button" data-app="moldes" class="app-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Moldes y Matricería</button>
+          <button type="button" data-app="soldadura" class="app-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Cordones de Soldadura</button>
+          <button type="button" data-app="grasa" class="app-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">Grasa y Residuos en Planta</button>
         </div>
 
         <div id="recommendationBox" class="grid md:grid-cols-12 gap-6 items-center bg-brand-navy/90 border border-brand-cyan/30 rounded-xl p-6">
@@ -292,7 +331,7 @@
             <p id="recDesc" class="text-sm text-slate-300 leading-relaxed">Removemos óxido superficial y adherido en estructuras, piezas mecánicas y soportes metálicos sin rebajar el espesor del material base ni dejar residuos de arena.</p>
           </div>
           <div class="md:col-span-4 flex md:justify-end">
-            <button id="applyToQuoteBtn" class="bg-brand-cyan hover:bg-sky-400 text-brand-navy font-bold px-5 py-3 rounded-lg text-sm transition">
+            <button type="button" id="applyToQuoteBtn" class="bg-brand-cyan hover:bg-sky-400 text-brand-navy font-bold px-5 py-3 rounded-lg text-sm transition">
               Cotizar este servicio →
             </button>
           </div>
@@ -469,7 +508,7 @@
             <span class="text-brand-cyan font-mono text-lg group-open:rotate-45 transition">+</span>
           </summary>
           <p class="text-sm text-slate-600 mt-3 leading-relaxed">
-            Operamos desde Concepción, y evaluamos traslados a faenas, plantas y proyectos, para otras zonas fuera de fuera de la ciudad de concepción tiene un costo adicional por traslado.
+            Operamos desde Concepción, y evaluamos traslados a faenas, plantas y proyectos; para zonas fuera de la ciudad de Concepción tiene un costo adicional por traslado.
           </p>
         </details>
 
@@ -479,50 +518,86 @@
             <span class="text-brand-cyan font-mono text-lg group-open:rotate-45 transition">+</span>
           </summary>
           <p class="text-sm text-slate-600 mt-3 leading-relaxed">
-            Principalmente metales, madera, ladrillo y piedra, todo esto  previa revisión para confirmar que la superficie sea apta para limpieza láser.
+            Principalmente metales, madera, ladrillo y piedra, todo esto previa revisión para confirmar que la superficie sea apta para limpieza láser.
           </p>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="bg-brand-navy text-slate-300 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid md:grid-cols-3 gap-10">
-      <div>
-        <span class="block font-extrabold text-xl text-white">LÁSER CLEANING <span class="text-brand-cyan">CHILE</span></span>
-        <p class="text-sm text-slate-400 mt-2">Servicios de limpieza láser industrial en faena y taller. Soluciones limpias y precisas para tu operación en Chile.</p>
+  <!-- Dedicated Bottom Quote Section -->
+  <section id="cotizar" class="py-20 bg-brand-navy text-white border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-5">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-cyan">Cotización Directa</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Agenda tu Servicio o Evaluación</h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Cuéntanos qué material, estructura o pieza necesitas limpiar, dónde se ubica y si prefieres atención en faena, taller o prueba en muestra. Te respondemos directo por WhatsApp.
+        </p>
+        <div class="space-y-2.5 text-sm text-slate-200 pt-2 font-mono">
+          <p>📍 Concepción, Región del Biobío (cobertura en Chile)</p>
+          <p>✉️ contacto@lasercleaningchile.cl</p>
+          <p>📞 +56 9 9086 3283</p>
+        </div>
       </div>
 
-      <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Contacto Directo</h4>
-        <ul class="space-y-2 text-sm">
-          <li><strong>Sebastián Lara</strong> — Fundador y Operaciones</li>
-          <li>Ubicación: Concepción, Región del Biobío, Chile</li>
-          <li>Teléfono / WhatsApp: <a href="https://wa.me/56990863283" class="text-brand-cyan hover:underline">+56 9 9086 3283</a></li>
-          <li>Correo: <a href="mailto:contacto@lasercleaningchile.cl" class="hover:text-brand-cyan">contacto@lasercleaningchile.cl</a></li>
-        </ul>
-      </div>
+      <div class="lg:col-span-7">
+        <div class="bg-white text-slate-800 rounded-2xl shadow-2xl p-7 sm:p-8 border border-slate-200">
+          <div class="border-b border-slate-100 pb-4 mb-6">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-cyan">Formulario de Solicitud</span>
+            <h3 class="text-2xl font-extrabold text-brand-deep mt-1">Detalles de tu Requerimiento</h3>
+            <p class="text-sm text-slate-500 mt-1">Completa los datos y enviaremos la solicitud formateada a WhatsApp.</p>
+          </div>
 
-      <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Navegación</h4>
-        <ul class="space-y-2 text-sm">
-          <li><a href="#como-trabajamos" class="hover:text-brand-cyan">Resultado de Limpieza</a></li>
-          <li><a href="#aplicaciones" class="hover:text-brand-cyan">Qué Resolvemos</a></li>
-          <li><a href="#servicios" class="hover:text-brand-cyan">Modalidades de Servicio</a></li>
-          <li><a href="#cotizar" class="hover:text-brand-cyan">Cotizar Servicio</a></li>
-        </ul>
+          <form id="quoteForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre completo *</label>
+              <input type="text" name="nombre" required placeholder="Ej: Carlos Méndez" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Correo electrónico *</label>
+                <input type="email" name="email" required placeholder="correo@empresa.cl" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Teléfono / WhatsApp *</label>
+                <input type="tel" name="telefono" required placeholder="+56 9 1234 5678" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tipo de servicio requerido</label>
+              <select id="modalidadSelect" name="modalidad" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm bg-white">
+                <option value="Servicio de limpieza láser en faena / planta">Servicio de limpieza láser en faena / planta</option>
+                <option value="Servicio en taller para piezas, moldes o matrices">Servicio en taller para piezas, moldes o matrices</option>
+                <option value="Visita técnica y levantamiento en terreno">Visita técnica y levantamiento en terreno</option>
+                <option value="Prueba con pieza de muestra">Prueba de limpieza con pieza de muestra</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Detalle del trabajo *</label>
+              <textarea id="mensajeInput" name="mensaje" rows="3" required placeholder="Indícanos qué material o pieza necesitas limpiar (óxido, pintura, carrocería, madera, molde, soldadura) y comuna/región..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 outline-none text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-brand-deep hover:bg-brand-cyan hover:text-brand-navy text-white font-bold py-3.5 rounded-lg transition shadow-md">
+              Enviar Solicitud por WhatsApp
+            </button>
+            <p id="formFeedback" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-center font-medium"></p>
+          </form>
+        </div>
       </div>
     </div>
-    <div class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
-      © 2026 Láser Cleaning Chile. Todos los derechos reservados.
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-navy text-slate-400 border-t border-slate-800 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>© 2026 Láser Cleaning Chile. Todos los derechos reservados.</p>
+      <div class="flex items-center gap-6 font-mono">
+        <a href="#inicio" class="hover:text-brand-cyan transition">Inicio</a>
+        <a href="#cotizar" class="hover:text-brand-cyan transition">Cotizar</a>
+        <a href="https://wa.me/56990863283" target="_blank" rel="noopener" class="text-brand-cyan hover:underline">WhatsApp</a>
+      </div>
     </div>
   </footer>
-
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/56990863283?text=Hola%20L%C3%A1ser%20Cleaning%20Chile,%20quisiera%20cotizar%20un%20servicio%20de%20limpieza%20l%C3%A1ser." target="_blank" rel="noopener" aria-label="Chat WhatsApp" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-3 rounded-full shadow-xl flex items-center gap-2 transition transform hover:scale-105">
-    <span class="text-sm">WhatsApp</span>
-  </a>
 
   <script src="./js/main.js"></script>
 </body>
