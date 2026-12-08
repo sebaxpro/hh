@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Secuencia automática de demostraciones en Hero (Óxido / Carrocería / Madera)
+  // 0. Secuencia automática de demostraciones en Hero (Óxido / Carrocería / Madera / Ladrillo)
   const rawReelItems = [
     {
       headline: 'Remoción de Óxido y Corrosión en Acero y Estructuras',
@@ -18,10 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
       detail: 'Elimina barnices viejos, hollín o capas superficiales respetando la veta y textura natural previa evaluación.',
       bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
       videoSrc: './videos/madera.mp4'
-    }
-     {
+    },
+    {
       headline: 'Limpieza y Restauración de Ladrillo',
-      detail: 'elimina particulas y pintura.',
+      detail: 'Elimina partículas y pintura.',
       bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
       videoSrc: './videos/ladrillo.mp4'
     }
