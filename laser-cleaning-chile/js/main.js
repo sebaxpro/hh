@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
- // 0. Secuencia automática de demostraciones en Hero (Óxido / Carrocería / Madera)
+  // 0. Secuencia automática de demostraciones en Hero (Óxido / Carrocería / Madera)
   const reelItems = [
     {
       headline: 'Remoción de Óxido y Corrosión en Acero y Estructuras',
@@ -191,15 +191,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, stepMs);
   }
 
-    if (reelVideo) {
-      reelVideo.addEventListener('ended', () => {
-        if (!isPlaying) return;
-        const nextIdx = (activeIndex + 1) % reelItems.length;
-        renderReelSlide(nextIdx);
-      });
-    }
-  }
-
   // 1. Simulador visual de limpieza (Before/After slider)
   const slider = document.getElementById('laserSlider');
   const rustOverlay = document.getElementById('rustOverlay');
@@ -220,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
     oxido: {
       badge: 'SERVICIO EN FAENA O TALLER',
       title: 'Recuperación de superficies metálicas afectadas por corrosión y óxido',
-      desc: 'Removemos óxido superficial y adherido en estructuras, piezas mecánicas y soportes metálicos sin rebajar el espesor del material base ni dejar residuos de arena.',
+      desc: 'Removemos óxido superficial y adherido en estructuras, piezas mecánicas y soportes metálicos sin rebajar el espesor del material base ni usar abrasivos.',
       preset: 'Servicio de limpieza láser en faena / planta'
     },
     pintura: {
@@ -237,15 +228,15 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     soldadura: {
       badge: 'APOYO A SOLDADURA Y MAESTRANZA',
-      title: 'Preparación de zonas de unión y limpieza posterior de cordones',
-      desc: 'Ayudamos a acondicionar áreas antes de soldar y a limpiar residuos o marcas posteriores en cordones de manera limpia y focalizada.',
+      title: 'Preparación de zonas de unión y acondicionamiento de cordones',
+      desc: 'Ayudamos a acondicionar áreas antes de soldar y a trabajar cordones de manera limpia y focalizada.',
       preset: 'Servicio en taller para piezas, moldes o matrices'
     },
-    grasa: {
-      badge: 'LIMPIEZA SECA EN OPERACIÓN',
-      title: 'Remoción de grasa, aceite y contaminantes adheridos sin solventes',
-      desc: 'Ejecutamos limpieza seca de contaminantes industriales en piezas y equipos sin generar riles líquidos ni depender de químicos agresivos.',
-      preset: 'Visita técnica y levantamiento en terreno'
+    carroceria: {
+      badge: 'DECAPADO Y RESTAURACIÓN',
+      title: 'Intervención controlada en carrocerías y superficies de madera',
+      desc: 'Retiramos recubrimientos o capas superficiales cuidando la chapa, contornos o veta según el material y previa evaluación.',
+      preset: 'Prueba de limpieza con pieza de muestra'
     }
   };
 
