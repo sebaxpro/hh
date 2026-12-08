@@ -19,6 +19,12 @@ document.addEventListener('DOMContentLoaded', () => {
       bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
       videoSrc: './videos/madera.mp4'
     }
+     {
+      headline: 'Limpieza y Restauración de Ladrillo',
+      detail: 'elimina particulas y pintura.',
+      bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
+      videoSrc: './videos/ladrillo.mp4'
+    }
   ];
 
   // Solo los elementos con videoSrc activo entran en la secuencia
