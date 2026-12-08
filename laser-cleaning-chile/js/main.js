@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Secuencia automática de demostraciones en Hero (Óxido / Carrocería / Madera)
+ // 0. Secuencia automática de demostraciones en Hero (Óxido / Carrocería / Madera)
   const reelItems = [
     {
       headline: 'Remoción de Óxido y Corrosión en Acero y Estructuras',
@@ -35,36 +35,42 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeIndex = 0;
     let isPlaying = true;
     let progress = 0;
-    let slideLock = false;
+    let lastSwitchTime = 0;
     const stepMs = 100;
     const fallbackDurationMs = 5500;
 
-    const goToNextSlide = () => {
-      if (!isPlaying || slideLock) return;
-      slideLock = true;
-      const nextIdx = (activeIndex + 1) % reelItems.length;
-      renderReelSlide(nextIdx);
-      setTimeout(() => {
-        slideLock = false;
-      }, 300);
-    };
-
-    const startVideoSmooth = () => {
+    const playVideoFromStart = () => {
       if (!reelVideo || !isPlaying) return;
       reelVideo.loop = false;
-      const tryPlay = () => {
-        reelVideo.play().catch(() => {});
+      reelVideo.muted = true;
+
+      const runPlay = () => {
+        try {
+          reelVideo.currentTime = 0;
+        } catch (_) {}
+        const p = reelVideo.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {});
+        }
       };
+
       if (reelVideo.readyState >= 2) {
-        tryPlay();
+        runPlay();
       } else {
-        reelVideo.addEventListener('canplay', tryPlay, { once: true });
+        reelVideo.addEventListener('canplay', runPlay, { once: true });
+        reelVideo.load();
       }
     };
 
-    const renderReelSlide = (index) => {
-      activeIndex = index;
+    const renderReelSlide = (index, force = false) => {
+      const now = Date.now();
+      if (!force && now - lastSwitchTime < 250) return;
+      lastSwitchTime = now;
+
+      const safeIndex = ((index % reelItems.length) + reelItems.length) % reelItems.length;
+      activeIndex = safeIndex;
       progress = 0;
+
       const item = reelItems[activeIndex];
       if (!item) return;
 
@@ -76,14 +82,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (reelVideo && reelSource) {
         if (hasVideo) {
           reelVideo.classList.remove('hidden');
-          const currentSrc = reelSource.getAttribute('src');
-          if (currentSrc !== item.videoSrc) {
+          const desiredSrc = new URL(item.videoSrc, window.location.href).href;
+          if (reelSource.src !== desiredSrc) {
             reelSource.src = item.videoSrc;
             reelVideo.load();
-          } else {
-            reelVideo.currentTime = 0;
           }
-          startVideoSmooth();
+          playVideoFromStart();
         } else {
           reelVideo.pause();
           reelVideo.classList.add('hidden');
@@ -122,12 +126,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
+    const goToNextSlide = () => {
+      if (!isPlaying) return;
+      renderReelSlide(activeIndex + 1, true);
+    };
+
     reelCards.forEach((card) => {
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
         const idx = Number(card.dataset.reelIndex);
         if (!Number.isNaN(idx)) {
-          slideLock = false;
-          renderReelSlide(idx);
+          renderReelSlide(idx, true);
         }
       });
     });
@@ -137,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
         isPlaying = !isPlaying;
         toggleAutoReelBtn.textContent = isPlaying ? 'Pausar secuencia' : 'Reanudar secuencia';
         if (isPlaying && reelItems[activeIndex]?.videoSrc) {
-          startVideoSmooth();
+          playVideoFromStart();
         } else if (!isPlaying && reelVideo) {
           reelVideo.pause();
         }
@@ -150,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    renderReelSlide(0);
+    renderReelSlide(0, true);
 
     setInterval(() => {
       if (!isPlaying) return;
@@ -166,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (hasActiveVideo) {
         progress = (reelVideo.currentTime / reelVideo.duration) * 100;
-        if (reelVideo.currentTime >= reelVideo.duration - 0.12) {
+        if (reelVideo.ended || reelVideo.currentTime >= reelVideo.duration - 0.15) {
           goToNextSlide();
         }
       } else {
