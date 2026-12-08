@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Secuencia automática de demostraciones en Hero (Óxido / Carrocería / Madera)
-  const reelItems = [
+  // 0. Secuencia automática de demostraciones en Hero (Óxido / Madera)
+  const rawReelItems = [
     {
       headline: 'Remoción de Óxido y Corrosión en Acero y Estructuras',
       detail: 'El haz limpia capas de óxido superficial y adherido dejando el metal base limpio y sin rebajar espesores ni usar arena.',
@@ -21,6 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
+  // Solo los elementos que tienen video real para avanzar directo de uno a otro
+  const reelItems = rawReelItems.filter((item) => Boolean(item.videoSrc));
+
   const reelCards = document.querySelectorAll('.reel-card');
   const reelHeadline = document.getElementById('reelHeadline');
   const reelDetail = document.getElementById('reelDetail');
@@ -31,13 +34,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const reelVideo = document.getElementById('reelVideo');
   const reelSource = document.getElementById('reelSource');
 
-  if (reelVideo || reelVisualBg) {
+  if (reelVideo && reelItems.length) {
     let activeIndex = 0;
     let isPlaying = true;
     let progress = 0;
     let lastSwitchTime = 0;
     const stepMs = 100;
-    const fallbackDurationMs = 5500;
 
     const playVideoFromStart = () => {
       if (!reelVideo || !isPlaying) return;
@@ -85,28 +87,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (reelHeadline) reelHeadline.textContent = item.headline;
       if (reelDetail) reelDetail.textContent = item.detail;
 
-      const hasVideo = Boolean(item.videoSrc);
-
-      if (reelVideo) {
-        if (hasVideo) {
-          reelVideo.classList.remove('hidden');
-          const desiredSrc = new URL(item.videoSrc, window.location.href).href;
-          if (reelVideo.src !== desiredSrc) {
-            setVideoSource(item.videoSrc);
-          }
-          playVideoFromStart();
-        } else {
-          reelVideo.pause();
-          reelVideo.classList.add('hidden');
-        }
+      reelVideo.classList.remove('hidden');
+      const desiredSrc = new URL(item.videoSrc, window.location.href).href;
+      if (reelVideo.src !== desiredSrc) {
+        setVideoSource(item.videoSrc);
       }
+      playVideoFromStart();
 
       if (reelVisualBg) {
-        reelVisualBg.className = `${hasVideo ? 'hidden' : 'block'} absolute inset-0 bg-gradient-to-br ${item.bgClass} transition-all duration-500`;
+        reelVisualBg.className = 'hidden';
       }
 
       if (reelScanLine) {
-        reelScanLine.className = `${hasVideo ? 'hidden' : 'block'} absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-brand-cyan/35 to-transparent blur-md animate-laser-scan pointer-events-none`;
+        reelScanLine.className = 'hidden';
       }
 
       if (reelCards.length) {
@@ -145,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
         card.addEventListener('click', (e) => {
           e.preventDefault();
           const idx = Number(card.dataset.reelIndex);
-          if (!Number.isNaN(idx)) {
+          if (!Number.isNaN(idx) && reelItems[idx]) {
             renderReelSlide(idx, true);
           }
         });
@@ -156,42 +149,26 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleAutoReelBtn.addEventListener('click', () => {
         isPlaying = !isPlaying;
         toggleAutoReelBtn.textContent = isPlaying ? 'Pausar secuencia' : 'Reanudar secuencia';
-        if (isPlaying && reelItems[activeIndex]?.videoSrc) {
+        if (isPlaying) {
           playVideoFromStart();
-        } else if (!isPlaying && reelVideo) {
+        } else {
           reelVideo.pause();
         }
       });
     }
 
-    if (reelVideo) {
-      reelVideo.addEventListener('ended', () => {
-        goToNextSlide();
-      });
-    }
+    reelVideo.addEventListener('ended', () => {
+      goToNextSlide();
+    });
 
     renderReelSlide(0, true);
 
     setInterval(() => {
       if (!isPlaying) return;
 
-      const currentItem = reelItems[activeIndex];
-      const hasActiveVideo = Boolean(
-        currentItem?.videoSrc &&
-        reelVideo &&
-        !reelVideo.classList.contains('hidden') &&
-        !Number.isNaN(reelVideo.duration) &&
-        reelVideo.duration > 0
-      );
-
-      if (hasActiveVideo) {
+      if (!Number.isNaN(reelVideo.duration) && reelVideo.duration > 0) {
         progress = (reelVideo.currentTime / reelVideo.duration) * 100;
         if (reelVideo.ended || reelVideo.currentTime >= reelVideo.duration - 0.25) {
-          goToNextSlide();
-        }
-      } else {
-        progress += (stepMs / fallbackDurationMs) * 100;
-        if (progress >= 100) {
           goToNextSlide();
         }
       }
