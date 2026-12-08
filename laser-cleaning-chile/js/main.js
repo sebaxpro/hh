@@ -1,4 +1,41 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Selector interactivo de videos en Hero (Óxido / Carrocería / Madera)
+  const videoButtons = document.querySelectorAll('.hero-video-btn');
+  const heroBgVideo = document.getElementById('heroBgVideo');
+  const heroBgSource = document.getElementById('heroBgSource');
+  const showcaseVideo = document.getElementById('showcaseVideo');
+  const showcaseSource = document.getElementById('showcaseSource');
+  const activeVideoBadge = document.getElementById('activeVideoBadge');
+  const showcaseTitle = document.getElementById('showcaseTitle');
+  const showcaseDesc = document.getElementById('showcaseDesc');
+
+  if (videoButtons.length && heroBgVideo && showcaseVideo) {
+    videoButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        videoButtons.forEach((b) => {
+          b.classList.remove('active', 'border-brand-cyan', 'bg-brand-cyan/20', 'text-white');
+          b.classList.add('border-slate-700', 'bg-slate-900/70', 'text-slate-200');
+        });
+        btn.classList.remove('border-slate-700', 'bg-slate-900/70', 'text-slate-200');
+        btn.classList.add('active', 'border-brand-cyan', 'bg-brand-cyan/20', 'text-white');
+
+        const src = btn.dataset.video;
+        if (heroBgSource && showcaseSource && src) {
+          heroBgSource.src = src;
+          showcaseSource.src = src;
+          heroBgVideo.load();
+          showcaseVideo.load();
+          heroBgVideo.play().catch(() => {});
+          showcaseVideo.play().catch(() => {});
+        }
+
+        if (activeVideoBadge) activeVideoBadge.textContent = btn.dataset.badge || '';
+        if (showcaseTitle) showcaseTitle.textContent = btn.dataset.title || '';
+        if (showcaseDesc) showcaseDesc.textContent = btn.dataset.desc || '';
+      });
+    });
+  }
+
   // 1. Simulador visual de limpieza (Before/After slider)
   const slider = document.getElementById('laserSlider');
   const rustOverlay = document.getElementById('rustOverlay');
@@ -62,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
         b.classList.remove('active', 'bg-brand-cyan', 'text-brand-navy');
         b.classList.add('bg-slate-800', 'text-slate-200');
       });
-      btn.classList.add('active');
+      btn.classList.add('active', 'bg-brand-cyan', 'text-brand-navy');
       btn.classList.remove('bg-slate-800', 'text-slate-200');
 
       const key = btn.dataset.app;
