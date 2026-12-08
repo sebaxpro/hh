@@ -121,19 +121,18 @@
         </div>
       </div>
 
-     <!-- Large Auto-Rotating Video Stage -->
+      <!-- Large Auto-Rotating Video Stage -->
       <div id="autoReelContainer" class="bg-brand-deep/90 border border-slate-700/90 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-5">
         <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-950 aspect-video shadow-xl">
           <video
             id="reelVideo"
+            src="./videos/oxido.mp4"
             autoplay
             muted
             playsinline
             preload="auto"
             class="w-full h-full object-cover"
-          >
-            <source id="reelSource" src="./videos/oxido.mp4" type="video/mp4" />
-          </video>
+          ></video>
 
           <!-- Fallback sweep when a slide has no .mp4 yet -->
           <div id="reelVisualBg" class="hidden absolute inset-0 bg-gradient-to-br from-amber-950/60 via-slate-900 to-brand-navy transition-all duration-500"></div>
