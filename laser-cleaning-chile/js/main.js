@@ -35,11 +35,23 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeIndex = 0;
     let isPlaying = true;
     let progress = 0;
+    let slideLock = false;
     const stepMs = 100;
     const fallbackDurationMs = 5500;
 
+    const goToNextSlide = () => {
+      if (!isPlaying || slideLock) return;
+      slideLock = true;
+      const nextIdx = (activeIndex + 1) % reelItems.length;
+      renderReelSlide(nextIdx);
+      setTimeout(() => {
+        slideLock = false;
+      }, 300);
+    };
+
     const startVideoSmooth = () => {
       if (!reelVideo || !isPlaying) return;
+      reelVideo.loop = false;
       const tryPlay = () => {
         reelVideo.play().catch(() => {});
       };
@@ -114,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
       card.addEventListener('click', () => {
         const idx = Number(card.dataset.reelIndex);
         if (!Number.isNaN(idx)) {
+          slideLock = false;
           renderReelSlide(idx);
         }
       });
@@ -131,6 +144,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    if (reelVideo) {
+      reelVideo.addEventListener('ended', () => {
+        goToNextSlide();
+      });
+    }
+
     renderReelSlide(0);
 
     setInterval(() => {
@@ -140,25 +159,28 @@ document.addEventListener('DOMContentLoaded', () => {
       const hasActiveVideo = Boolean(
         currentItem?.videoSrc &&
         reelVideo &&
+        !reelVideo.classList.contains('hidden') &&
         !Number.isNaN(reelVideo.duration) &&
         reelVideo.duration > 0
       );
 
       if (hasActiveVideo) {
         progress = (reelVideo.currentTime / reelVideo.duration) * 100;
+        if (reelVideo.currentTime >= reelVideo.duration - 0.12) {
+          goToNextSlide();
+        }
       } else {
         progress += (stepMs / fallbackDurationMs) * 100;
+        if (progress >= 100) {
+          goToNextSlide();
+        }
       }
 
       if (reelProgressBar) {
         reelProgressBar.style.width = `${Math.min(Math.max(progress, 0), 100)}%`;
       }
-
-      if (!hasActiveVideo && progress >= 100) {
-        const nextIdx = (activeIndex + 1) % reelItems.length;
-        renderReelSlide(nextIdx);
-      }
     }, stepMs);
+  }
 
     if (reelVideo) {
       reelVideo.addEventListener('ended', () => {
