@@ -36,7 +36,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let isPlaying = true;
     let progress = 0;
     const stepMs = 100;
-    const slideDurationMs = 5500;
+    const fallbackDurationMs = 5500;
+
+    const startVideoSmooth = () => {
+      if (!reelVideo || !isPlaying) return;
+      const tryPlay = () => {
+        reelVideo.play().catch(() => {});
+      };
+      if (reelVideo.readyState >= 2) {
+        tryPlay();
+      } else {
+        reelVideo.addEventListener('canplay', tryPlay, { once: true });
+      }
+    };
 
     const renderReelSlide = (index) => {
       activeIndex = index;
@@ -52,11 +64,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (reelVideo && reelSource) {
         if (hasVideo) {
           reelVideo.classList.remove('hidden');
-          if (reelSource.getAttribute('src') !== item.videoSrc) {
+          const currentSrc = reelSource.getAttribute('src');
+          if (currentSrc !== item.videoSrc) {
             reelSource.src = item.videoSrc;
             reelVideo.load();
+          } else {
+            reelVideo.currentTime = 0;
           }
-          reelVideo.play().catch(() => {});
+          startVideoSmooth();
         } else {
           reelVideo.pause();
           reelVideo.classList.add('hidden');
@@ -108,6 +123,11 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleAutoReelBtn.addEventListener('click', () => {
         isPlaying = !isPlaying;
         toggleAutoReelBtn.textContent = isPlaying ? 'Pausar secuencia' : 'Reanudar secuencia';
+        if (isPlaying && reelItems[activeIndex]?.videoSrc) {
+          startVideoSmooth();
+        } else if (!isPlaying && reelVideo) {
+          reelVideo.pause();
+        }
       });
     }
 
@@ -115,15 +135,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setInterval(() => {
       if (!isPlaying) return;
-      progress += (stepMs / slideDurationMs) * 100;
-      if (reelProgressBar) {
-        reelProgressBar.style.width = `${Math.min(progress, 100)}%`;
+
+      const currentItem = reelItems[activeIndex];
+      const hasActiveVideo = Boolean(
+        currentItem?.videoSrc &&
+        reelVideo &&
+        !Number.isNaN(reelVideo.duration) &&
+        reelVideo.duration > 0
+      );
+
+      if (hasActiveVideo) {
+        progress = (reelVideo.currentTime / reelVideo.duration) * 100;
+      } else {
+        progress += (stepMs / fallbackDurationMs) * 100;
       }
-      if (progress >= 100) {
+
+      if (reelProgressBar) {
+        reelProgressBar.style.width = `${Math.min(Math.max(progress, 0), 100)}%`;
+      }
+
+      if (!hasActiveVideo && progress >= 100) {
         const nextIdx = (activeIndex + 1) % reelItems.length;
         renderReelSlide(nextIdx);
       }
     }, stepMs);
+
+    if (reelVideo) {
+      reelVideo.addEventListener('ended', () => {
+        if (!isPlaying) return;
+        const nextIdx = (activeIndex + 1) % reelItems.length;
+        renderReelSlide(nextIdx);
+      });
+    }
   }
 
   // 1. Simulador visual de limpieza (Before/After slider)
