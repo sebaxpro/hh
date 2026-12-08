@@ -2,21 +2,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // 0. Secuencia automática de demostraciones en Hero (Óxido / Carrocería / Madera)
   const reelItems = [
     {
-      tag: '01 / 03 • ÓXIDO EN METALES (≤ 10s)',
       headline: 'Remoción de Óxido y Corrosión en Acero y Estructuras',
       detail: 'El haz limpia capas de óxido superficial y adherido dejando el metal base limpio y sin rebajar espesores ni usar arena.',
       bgClass: 'from-amber-950/60 via-slate-900 to-brand-navy',
       videoSrc: './videos/oxido.mp4'
     },
     {
-      tag: '02 / 03 • CARROCERÍA (≤ 10s)',
       headline: 'Decapado de Pintura y Recubrimientos en Carrocería',
       detail: 'Retira capas de pintura o masilla cuidando la chapa y los contornos sin deformar ni rayar con abrasivos.',
       bgClass: 'from-sky-950/60 via-slate-900 to-brand-navy',
       videoSrc: null
     },
     {
-      tag: '03 / 03 • MADERA (≤ 10s)',
       headline: 'Limpieza y Restauración de Madera',
       detail: 'Elimina barnices viejos, hollín o capas superficiales respetando la veta y textura natural previa evaluación.',
       bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
@@ -25,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const reelCards = document.querySelectorAll('.reel-card');
-  const reelTag = document.getElementById('reelTag');
   const reelHeadline = document.getElementById('reelHeadline');
   const reelDetail = document.getElementById('reelDetail');
   const reelVisualBg = document.getElementById('reelVisualBg');
@@ -35,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const reelVideo = document.getElementById('reelVideo');
   const reelSource = document.getElementById('reelSource');
 
-  if (reelCards.length && reelTag && reelHeadline && reelDetail) {
+  if (reelCards.length && reelHeadline && reelDetail) {
     let activeIndex = 0;
     let isPlaying = true;
     let progress = 0;
@@ -48,7 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = reelItems[activeIndex];
       if (!item) return;
 
-      reelTag.textContent = item.tag;
       reelHeadline.textContent = item.headline;
       reelDetail.textContent = item.detail;
 
