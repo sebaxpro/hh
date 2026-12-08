@@ -124,18 +124,17 @@
         </div>
       </div>
 
-     <!-- Large Auto-Rotating Video Stage -->
-      <div id="autoReelContainer" class="bg-brand-deep/90 border border-slate-700/90 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-5">
-        <div class="grid lg:grid-cols-12 gap-6 lg:gap-7 items-start">
+    <!-- Large Auto-Rotating Video Stage -->
+      <div id="autoReelContainer" class="bg-brand-deep/90 border border-slate-700/90 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-5">
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
 
-         <!-- Big Screen Area (8 cols) with clean video -->
-          <div class="lg:col-span-8 space-y-3">
-            <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-950 aspect-video shadow-lg">
+          <!-- Big Screen Area (9 cols - un poco más grande) -->
+          <div class="lg:col-span-9 space-y-3">
+            <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-950 aspect-video shadow-xl">
               <video
                 id="reelVideo"
                 autoplay
                 muted
-                loop
                 playsinline
                 preload="auto"
                 class="w-full h-full object-cover"
@@ -173,38 +172,38 @@
             </div>
           </div>
 
-          <!-- Detailed Breakdown Cards (4 cols) -->
-          <div class="lg:col-span-4 space-y-3">
-            <div data-reel-index="0" class="reel-card p-4 rounded-xl border border-brand-cyan bg-brand-cyan/15 transition cursor-pointer">
-              <div class="flex items-center justify-between">
+          <!-- Detailed Breakdown Cards (3 cols) -->
+          <div class="lg:col-span-3 space-y-3">
+            <div data-reel-index="0" class="reel-card p-3.5 rounded-xl border border-brand-cyan bg-brand-cyan/15 transition cursor-pointer">
+              <div class="flex items-center justify-between gap-1">
                 <span class="text-xs font-mono font-bold text-brand-cyan">01 • ÓXIDO</span>
-                <span class="text-[11px] font-mono text-slate-300">Video activo</span>
+                <span class="text-[11px] font-mono text-slate-300">Activo</span>
               </div>
-              <h2 class="text-base font-extrabold text-white mt-1">Óxido en Piezas, Vigas y Maquinaria</h2>
+              <h2 class="text-sm font-extrabold text-white mt-1">Óxido en Piezas y Vigas</h2>
               <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                Ideal para recuperación metálica sin granallado, sin solventes y con mínimo residuo en taller o faena.
+                Recuperación metálica sin granallado ni solventes.
               </p>
             </div>
 
-            <div data-reel-index="1" class="reel-card p-4 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-brand-cyan/50 transition cursor-pointer">
-              <div class="flex items-center justify-between">
+            <div data-reel-index="1" class="reel-card p-3.5 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-brand-cyan/50 transition cursor-pointer">
+              <div class="flex items-center justify-between gap-1">
                 <span class="text-xs font-mono font-bold text-slate-300">02 • CARROCERÍA</span>
-                <span class="text-[11px] font-mono text-slate-400">Clip ≤ 10s</span>
+                <span class="text-[11px] font-mono text-slate-400">≤ 10s</span>
               </div>
-              <h2 class="text-base font-extrabold text-white mt-1">Decapado de Pintura y Recubrimientos</h2>
+              <h2 class="text-sm font-extrabold text-white mt-1">Decapado de Pintura</h2>
               <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                Retira capas de pintura o masilla cuidando la chapa y los contornos sin deformar ni rayar con abrasivos.
+                Retira pintura o masilla cuidando la chapa y contornos.
               </p>
             </div>
 
-            <div data-reel-index="2" class="reel-card p-4 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-brand-cyan/50 transition cursor-pointer">
-              <div class="flex items-center justify-between">
+            <div data-reel-index="2" class="reel-card p-3.5 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-brand-cyan/50 transition cursor-pointer">
+              <div class="flex items-center justify-between gap-1">
                 <span class="text-xs font-mono font-bold text-slate-300">03 • MADERA</span>
-                <span class="text-[11px] font-mono text-slate-400">Clip ≤ 10s</span>
+                <span class="text-[11px] font-mono text-slate-400">≤ 10s</span>
               </div>
-              <h2 class="text-base font-extrabold text-white mt-1">Limpieza y Restauración de Madera</h2>
+              <h2 class="text-sm font-extrabold text-white mt-1">Restauración de Madera</h2>
               <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                Elimina barnices viejos, hollín o capas superficiales respetando la veta y textura natural previa evaluación.
+                Limpia barnices o capas viejas respetando la veta.
               </p>
             </div>
           </div>
