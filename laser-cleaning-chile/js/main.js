@@ -1,39 +1,119 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Selector interactivo de videos en Hero (Óxido / Carrocería / Madera)
-  const videoButtons = document.querySelectorAll('.hero-video-btn');
-  const heroBgVideo = document.getElementById('heroBgVideo');
-  const heroBgSource = document.getElementById('heroBgSource');
-  const showcaseVideo = document.getElementById('showcaseVideo');
-  const showcaseSource = document.getElementById('showcaseSource');
-  const activeVideoBadge = document.getElementById('activeVideoBadge');
-  const showcaseTitle = document.getElementById('showcaseTitle');
-  const showcaseDesc = document.getElementById('showcaseDesc');
+  // 0. Secuencia automática de demostraciones en Hero (Óxido / Carrocería / Madera)
+  const reelItems = [
+    {
+      tag: '01 / 03 • ÓXIDO EN METALES (≤ 10s)',
+      headline: 'Remoción de Óxido y Corrosión en Acero y Estructuras',
+      detail: 'El haz limpia capas de óxido superficial y adherido dejando el metal base limpio y sin rebajar espesores ni usar arena.',
+      bgClass: 'from-amber-950/60 via-slate-900 to-brand-navy',
+      videoSrc: './videos/oxido.mp4'
+    },
+    {
+      tag: '02 / 03 • CARROCERÍA (≤ 10s)',
+      headline: 'Decapado de Pintura y Recubrimientos en Carrocería',
+      detail: 'Retira capas de pintura o masilla cuidando la chapa y los contornos sin deformar ni rayar con abrasivos.',
+      bgClass: 'from-sky-950/60 via-slate-900 to-brand-navy',
+      videoSrc: './videos/carroceria.mp4'
+    },
+    {
+      tag: '03 / 03 • MADERA (≤ 10s)',
+      headline: 'Limpieza y Restauración de Madera',
+      detail: 'Elimina barnices viejos, hollín o capas superficiales respetando la veta y textura natural previa evaluación.',
+      bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
+      videoSrc: './videos/madera.mp4'
+    }
+  ];
 
-  if (videoButtons.length && heroBgVideo && showcaseVideo) {
-    videoButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        videoButtons.forEach((b) => {
-          b.classList.remove('active', 'border-brand-cyan', 'bg-brand-cyan/20', 'text-white');
-          b.classList.add('border-slate-700', 'bg-slate-900/70', 'text-slate-200');
-        });
-        btn.classList.remove('border-slate-700', 'bg-slate-900/70', 'text-slate-200');
-        btn.classList.add('active', 'border-brand-cyan', 'bg-brand-cyan/20', 'text-white');
+  const reelCards = document.querySelectorAll('.reel-card');
+  const reelTag = document.getElementById('reelTag');
+  const reelHeadline = document.getElementById('reelHeadline');
+  const reelDetail = document.getElementById('reelDetail');
+  const reelVisualBg = document.getElementById('reelVisualBg');
+  const reelProgressBar = document.getElementById('reelProgressBar');
+  const toggleAutoReelBtn = document.getElementById('toggleAutoReelBtn');
+  const reelVideo = document.getElementById('reelVideo');
+  const reelSource = document.getElementById('reelSource');
 
-        const src = btn.dataset.video;
-        if (heroBgSource && showcaseSource && src) {
-          heroBgSource.src = src;
-          showcaseSource.src = src;
-          heroBgVideo.load();
-          showcaseVideo.load();
-          heroBgVideo.play().catch(() => {});
-          showcaseVideo.play().catch(() => {});
+  if (reelCards.length && reelTag && reelHeadline && reelDetail) {
+    let activeIndex = 0;
+    let isPlaying = true;
+    let progress = 0;
+    const stepMs = 100;
+    const slideDurationMs = 5000; // Cambia solo cada 5 segundos
+
+    const renderReelSlide = (index) => {
+      activeIndex = index;
+      progress = 0;
+      const item = reelItems[activeIndex];
+      if (!item) return;
+
+      reelTag.textContent = item.tag;
+      reelHeadline.textContent = item.headline;
+      reelDetail.textContent = item.detail;
+
+      if (reelVisualBg) {
+        reelVisualBg.className = `absolute inset-0 bg-gradient-to-br ${item.bgClass} transition-all duration-500`;
+      }
+
+      if (reelVideo && reelSource && item.videoSrc) {
+        reelSource.src = item.videoSrc;
+        reelVideo.load();
+        reelVideo.play().catch(() => {});
+      }
+
+      reelCards.forEach((card, idx) => {
+        const label = card.querySelector('span.font-mono.font-bold');
+        if (idx === activeIndex) {
+          card.classList.remove('border-slate-700/80', 'bg-slate-900/60');
+          card.classList.add('border-brand-cyan', 'bg-brand-cyan/15');
+          if (label) {
+            label.classList.remove('text-slate-300');
+            label.classList.add('text-brand-cyan');
+          }
+        } else {
+          card.classList.remove('border-brand-cyan', 'bg-brand-cyan/15');
+          card.classList.add('border-slate-700/80', 'bg-slate-900/60');
+          if (label) {
+            label.classList.remove('text-brand-cyan');
+            label.classList.add('text-slate-300');
+          }
         }
+      });
 
-        if (activeVideoBadge) activeVideoBadge.textContent = btn.dataset.badge || '';
-        if (showcaseTitle) showcaseTitle.textContent = btn.dataset.title || '';
-        if (showcaseDesc) showcaseDesc.textContent = btn.dataset.desc || '';
+      if (reelProgressBar) {
+        reelProgressBar.style.width = '0%';
+      }
+    };
+
+    reelCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const idx = Number(card.dataset.reelIndex);
+        if (!Number.isNaN(idx)) {
+          renderReelSlide(idx);
+        }
       });
     });
+
+    if (toggleAutoReelBtn) {
+      toggleAutoReelBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        toggleAutoReelBtn.textContent = isPlaying ? 'Pausar secuencia' : 'Reanudar secuencia';
+      });
+    }
+
+    renderReelSlide(0);
+
+    setInterval(() => {
+      if (!isPlaying) return;
+      progress += (stepMs / slideDurationMs) * 100;
+      if (reelProgressBar) {
+        reelProgressBar.style.width = `${Math.min(progress, 100)}%`;
+      }
+      if (progress >= 100) {
+        const nextIdx = (activeIndex + 1) % reelItems.length;
+        renderReelSlide(nextIdx);
+      }
+    }, stepMs);
   }
 
   // 1. Simulador visual de limpieza (Before/After slider)
