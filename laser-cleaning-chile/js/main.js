@@ -13,14 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
       headline: 'Decapado de Pintura y Recubrimientos en Carrocería',
       detail: 'Retira capas de pintura o masilla cuidando la chapa y los contornos sin deformar ni rayar con abrasivos.',
       bgClass: 'from-sky-950/60 via-slate-900 to-brand-navy',
-      videoSrc: './videos/carroceria.mp4'
+      videoSrc: null
     },
     {
       tag: '03 / 03 • MADERA (≤ 10s)',
       headline: 'Limpieza y Restauración de Madera',
       detail: 'Elimina barnices viejos, hollín o capas superficiales respetando la veta y textura natural previa evaluación.',
       bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
-      videoSrc: './videos/madera.mp4'
+      videoSrc: null
     }
   ];
 
@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const reelHeadline = document.getElementById('reelHeadline');
   const reelDetail = document.getElementById('reelDetail');
   const reelVisualBg = document.getElementById('reelVisualBg');
+  const reelScanLine = document.getElementById('reelScanLine');
   const reelProgressBar = document.getElementById('reelProgressBar');
   const toggleAutoReelBtn = document.getElementById('toggleAutoReelBtn');
   const reelVideo = document.getElementById('reelVideo');
@@ -39,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let isPlaying = true;
     let progress = 0;
     const stepMs = 100;
-    const slideDurationMs = 5000; // Cambia solo cada 5 segundos
+    const slideDurationMs = 5500;
 
     const renderReelSlide = (index) => {
       activeIndex = index;
@@ -51,14 +52,28 @@ document.addEventListener('DOMContentLoaded', () => {
       reelHeadline.textContent = item.headline;
       reelDetail.textContent = item.detail;
 
-      if (reelVisualBg) {
-        reelVisualBg.className = `absolute inset-0 bg-gradient-to-br ${item.bgClass} transition-all duration-500`;
+      const hasVideo = Boolean(item.videoSrc);
+
+      if (reelVideo && reelSource) {
+        if (hasVideo) {
+          reelVideo.classList.remove('hidden');
+          if (reelSource.getAttribute('src') !== item.videoSrc) {
+            reelSource.src = item.videoSrc;
+            reelVideo.load();
+          }
+          reelVideo.play().catch(() => {});
+        } else {
+          reelVideo.pause();
+          reelVideo.classList.add('hidden');
+        }
       }
 
-      if (reelVideo && reelSource && item.videoSrc) {
-        reelSource.src = item.videoSrc;
-        reelVideo.load();
-        reelVideo.play().catch(() => {});
+      if (reelVisualBg) {
+        reelVisualBg.className = `${hasVideo ? 'hidden' : 'block'} absolute inset-0 bg-gradient-to-br ${item.bgClass} transition-all duration-500`;
+      }
+
+      if (reelScanLine) {
+        reelScanLine.className = `${hasVideo ? 'hidden' : 'block'} absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-brand-cyan/35 to-transparent blur-md animate-laser-scan pointer-events-none`;
       }
 
       reelCards.forEach((card, idx) => {
