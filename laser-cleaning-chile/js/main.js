@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const reelVideo = document.getElementById('reelVideo');
   const reelSource = document.getElementById('reelSource');
 
-  if (reelCards.length && reelHeadline && reelDetail) {
+  if (reelVideo || reelVisualBg) {
     let activeIndex = 0;
     let isPlaying = true;
     let progress = 0;
@@ -58,8 +58,16 @@ document.addEventListener('DOMContentLoaded', () => {
         runPlay();
       } else {
         reelVideo.addEventListener('canplay', runPlay, { once: true });
-        reelVideo.load();
       }
+    };
+
+    const setVideoSource = (src) => {
+      if (!reelVideo) return;
+      if (reelSource) {
+        reelSource.src = src;
+      }
+      reelVideo.src = src;
+      reelVideo.load();
     };
 
     const renderReelSlide = (index, force = false) => {
@@ -74,18 +82,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = reelItems[activeIndex];
       if (!item) return;
 
-      reelHeadline.textContent = item.headline;
-      reelDetail.textContent = item.detail;
+      if (reelHeadline) reelHeadline.textContent = item.headline;
+      if (reelDetail) reelDetail.textContent = item.detail;
 
       const hasVideo = Boolean(item.videoSrc);
 
-      if (reelVideo && reelSource) {
+      if (reelVideo) {
         if (hasVideo) {
           reelVideo.classList.remove('hidden');
           const desiredSrc = new URL(item.videoSrc, window.location.href).href;
-          if (reelSource.src !== desiredSrc) {
-            reelSource.src = item.videoSrc;
-            reelVideo.load();
+          if (reelVideo.src !== desiredSrc) {
+            setVideoSource(item.videoSrc);
           }
           playVideoFromStart();
         } else {
@@ -102,24 +109,26 @@ document.addEventListener('DOMContentLoaded', () => {
         reelScanLine.className = `${hasVideo ? 'hidden' : 'block'} absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-brand-cyan/35 to-transparent blur-md animate-laser-scan pointer-events-none`;
       }
 
-      reelCards.forEach((card, idx) => {
-        const label = card.querySelector('span.font-mono.font-bold');
-        if (idx === activeIndex) {
-          card.classList.remove('border-slate-700/80', 'bg-slate-900/60');
-          card.classList.add('border-brand-cyan', 'bg-brand-cyan/15');
-          if (label) {
-            label.classList.remove('text-slate-300');
-            label.classList.add('text-brand-cyan');
+      if (reelCards.length) {
+        reelCards.forEach((card, idx) => {
+          const label = card.querySelector('span.font-mono.font-bold');
+          if (idx === activeIndex) {
+            card.classList.remove('border-slate-700/80', 'bg-slate-900/60');
+            card.classList.add('border-brand-cyan', 'bg-brand-cyan/15');
+            if (label) {
+              label.classList.remove('text-slate-300');
+              label.classList.add('text-brand-cyan');
+            }
+          } else {
+            card.classList.remove('border-brand-cyan', 'bg-brand-cyan/15');
+            card.classList.add('border-slate-700/80', 'bg-slate-900/60');
+            if (label) {
+              label.classList.remove('text-brand-cyan');
+              label.classList.add('text-slate-300');
+            }
           }
-        } else {
-          card.classList.remove('border-brand-cyan', 'bg-brand-cyan/15');
-          card.classList.add('border-slate-700/80', 'bg-slate-900/60');
-          if (label) {
-            label.classList.remove('text-brand-cyan');
-            label.classList.add('text-slate-300');
-          }
-        }
-      });
+        });
+      }
 
       if (reelProgressBar) {
         reelProgressBar.style.width = '0%';
@@ -131,15 +140,17 @@ document.addEventListener('DOMContentLoaded', () => {
       renderReelSlide(activeIndex + 1, true);
     };
 
-    reelCards.forEach((card) => {
-      card.addEventListener('click', (e) => {
-        e.preventDefault();
-        const idx = Number(card.dataset.reelIndex);
-        if (!Number.isNaN(idx)) {
-          renderReelSlide(idx, true);
-        }
+    if (reelCards.length) {
+      reelCards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          e.preventDefault();
+          const idx = Number(card.dataset.reelIndex);
+          if (!Number.isNaN(idx)) {
+            renderReelSlide(idx, true);
+          }
+        });
       });
-    });
+    }
 
     if (toggleAutoReelBtn) {
       toggleAutoReelBtn.addEventListener('click', () => {
@@ -175,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (hasActiveVideo) {
         progress = (reelVideo.currentTime / reelVideo.duration) * 100;
-        if (reelVideo.ended || reelVideo.currentTime >= reelVideo.duration - 0.15) {
+        if (reelVideo.ended || reelVideo.currentTime >= reelVideo.duration - 0.25) {
           goToNextSlide();
         }
       } else {
