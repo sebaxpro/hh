@@ -85,6 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
         actualizarBotonAudio();
       } catch (_) {
         // Si el navegador bloquea el autoplay con sonido antes de interactuar, inicia en silencio
+        // y desbloquea automáticamente al primer gesto del usuario
         if (!silenciadoPorUsuario) {
           reelVideo.muted = true;
           actualizarBotonAudio();
@@ -193,17 +194,23 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Si arrancó bloqueado en silencio (sin que el usuario lo haya silenciado),
-    // activa el sonido moderado en su primer clic/toque sobre la página
-    const desbloquearAlPrimerToque = () => {
+    const activarSonidoTrasInteraccion = () => {
       if (!silenciadoPorUsuario && reelVideo.muted) {
         reelVideo.muted = false;
         reelVideo.volume = MODERATE_VOLUME;
+        if (reelVideo.paused && isPlaying) {
+          reelVideo.play().catch(() => {});
+        }
         actualizarBotonAudio();
       }
-      document.removeEventListener('pointerdown', desbloquearAlPrimerToque);
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((evt) => {
+        document.removeEventListener(evt, activarSonidoTrasInteraccion);
+      });
     };
-    document.addEventListener('pointerdown', desbloquearAlPrimerToque);
+
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((evt) => {
+      document.addEventListener(evt, activarSonidoTrasInteraccion, { passive: true });
+    });
 
     if (reelCards.length) {
       reelCards.forEach((card) => {
