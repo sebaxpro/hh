@@ -39,45 +39,72 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleAutoReelBtn = document.getElementById('toggleAutoReelBtn');
   const reelVideo = document.getElementById('reelVideo');
   const reelSource = document.getElementById('reelSource');
+  const reelAudioBtn = document.getElementById('reelAudioBtn');
+  const reelAudioIcon = document.getElementById('reelAudioIcon');
+  const reelAudioLabel = document.getElementById('reelAudioLabel');
 
   if (reelVideo && reelItems.length) {
+    const MODERATE_VOLUME = 0.35; // 35% de volumen moderado
     let activeIndex = 0;
     let isPlaying = true;
+    let silenciadoPorUsuario = false;
     let progress = 0;
     let lastSwitchTime = 0;
     let slideStartedAt = Date.now();
     const stepMs = 150;
     const maxSlideDurationMs = 18000;
 
+    reelVideo.volume = MODERATE_VOLUME;
+
+    const actualizarBotonAudio = () => {
+      if (!reelAudioBtn) return;
+      const estaSilenciado = reelVideo.muted || reelVideo.volume === 0;
+      reelAudioBtn.setAttribute('aria-pressed', String(estaSilenciado));
+      if (reelAudioIcon) reelAudioIcon.textContent = estaSilenciado ? '🔇' : '🔊';
+      if (reelAudioLabel) reelAudioLabel.textContent = estaSilenciado ? 'Activar sonido' : 'Silenciar';
+    };
+
     const goToNextSlide = () => {
       if (!isPlaying) return;
       renderReelSlide(activeIndex + 1, true);
     };
 
-    const playVideoFromStart = () => {
+    const ejecutarPlayConAudio = async () => {
       if (!reelVideo || !isPlaying) return;
       reelVideo.loop = false;
-      reelVideo.muted = true;
       reelVideo.playsInline = true;
+      reelVideo.volume = MODERATE_VOLUME;
+      reelVideo.muted = silenciadoPorUsuario;
 
-      const runPlay = () => {
-        try {
-          reelVideo.currentTime = 0;
-        } catch (_) {}
-        const playPromise = reelVideo.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {
-            setTimeout(() => {
-              if (reelVideo.paused) goToNextSlide();
-            }, 3000);
-          });
+      try {
+        reelVideo.currentTime = 0;
+      } catch (_) {}
+
+      try {
+        await reelVideo.play();
+        actualizarBotonAudio();
+      } catch (_) {
+        // Si el navegador bloquea el autoplay con sonido antes de interactuar, inicia en silencio
+        if (!silenciadoPorUsuario) {
+          reelVideo.muted = true;
+          actualizarBotonAudio();
+          try {
+            await reelVideo.play();
+            return;
+          } catch (__ ) {}
         }
-      };
+        setTimeout(() => {
+          if (reelVideo.paused && isPlaying) goToNextSlide();
+        }, 3000);
+      }
+    };
 
+    const playVideoFromStart = () => {
+      if (!reelVideo || !isPlaying) return;
       if (reelVideo.readyState >= 2) {
-        runPlay();
+        ejecutarPlayConAudio();
       } else {
-        reelVideo.addEventListener('canplay', runPlay, { once: true });
+        reelVideo.addEventListener('canplay', ejecutarPlayConAudio, { once: true });
       }
     };
 
@@ -147,6 +174,36 @@ document.addEventListener('DOMContentLoaded', () => {
         reelProgressBar.style.width = '0%';
       }
     };
+
+    if (reelAudioBtn) {
+      reelAudioBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (reelVideo.muted || reelVideo.volume === 0) {
+          reelVideo.muted = false;
+          reelVideo.volume = MODERATE_VOLUME;
+          silenciadoPorUsuario = false;
+          if (reelVideo.paused && isPlaying) {
+            reelVideo.play().catch(() => {});
+          }
+        } else {
+          reelVideo.muted = true;
+          silenciadoPorUsuario = true;
+        }
+        actualizarBotonAudio();
+      });
+    }
+
+    // Si arrancó bloqueado en silencio (sin que el usuario lo haya silenciado),
+    // activa el sonido moderado en su primer clic/toque sobre la página
+    const desbloquearAlPrimerToque = () => {
+      if (!silenciadoPorUsuario && reelVideo.muted) {
+        reelVideo.muted = false;
+        reelVideo.volume = MODERATE_VOLUME;
+        actualizarBotonAudio();
+      }
+      document.removeEventListener('pointerdown', desbloquearAlPrimerToque);
+    };
+    document.addEventListener('pointerdown', desbloquearAlPrimerToque);
 
     if (reelCards.length) {
       reelCards.forEach((card) => {
