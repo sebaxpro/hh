@@ -128,11 +128,21 @@
             id="reelVideo"
             src="./videos/oxido.mp4"
             autoplay
-            muted
             playsinline
             preload="auto"
             class="w-full h-full object-cover"
           ></video>
+
+          <button
+            id="reelAudioBtn"
+            type="button"
+            aria-label="Silenciar o activar sonido del video"
+            aria-pressed="false"
+            class="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 rounded-full bg-brand-navy/85 hover:bg-brand-deep text-white border border-slate-600/80 hover:border-brand-cyan px-3.5 py-2 text-xs font-semibold backdrop-blur transition shadow-lg cursor-pointer"
+          >
+            <span id="reelAudioIcon">🔊</span>
+            <span id="reelAudioLabel">Silenciar</span>
+          </button>
 
           <!-- Fallback sweep when a slide has no .mp4 yet -->
           <div id="reelVisualBg" class="hidden absolute inset-0 bg-gradient-to-br from-amber-950/60 via-slate-900 to-brand-navy transition-all duration-500"></div>
