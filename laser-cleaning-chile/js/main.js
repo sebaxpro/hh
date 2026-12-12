@@ -36,6 +36,12 @@ document.addEventListener('DOMContentLoaded', () => {
       detail: 'Elimina partículas de ollin.',
       bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
       videoSrc: './videos/engranaje.mp4'
+    },
+     {
+      headline: 'Limpieza y Restauración de paredes',
+      detail: 'Elimina partículas de spray y aerosoles de pintura.',
+      bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
+      videoSrc: './videos/graffiti.mp4'
     }
    
   ];
