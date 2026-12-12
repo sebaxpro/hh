@@ -30,7 +30,14 @@ document.addEventListener('DOMContentLoaded', () => {
       detail: 'Elimina barnices viejos, hollín o capas superficiales respetando la veta y textura natural previa evaluación.',
       bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
       videoSrc: './videos/herramienta.mp4'
+    },
+     {
+      headline: 'Limpieza y Restauración de engranajes',
+      detail: 'Elimina partículas de ollin.',
+      bgClass: 'from-stone-900/80 via-slate-900 to-brand-navy',
+      videoSrc: './videos/engranaje.mp4'
     }
+   
   ];
 
   // Solo los elementos con videoSrc activo entran en la secuencia
